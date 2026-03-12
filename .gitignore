@@ -26,3 +26,18 @@ dist-ssr
 
 backup/
 .env
+# Environment files
+.env
+.env.*.local
+.env.local
+
+# Python virtual environment
+.venv/
+venv/
+env/
+__pycache__/
+
+# Scripts and temp files
+cv_text.txt
+update_portfolio.sh
+update_whatido.sh

@@ -15,43 +15,37 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Full Stack Developer</h4>
-                <h5>Ikshan</h5>
+                <h4>AI Software Engineer</h4>
+                <h5>QUEM Systems International</h5>
               </div>
-              <h3>2020</h3>
+              <h3>2023</h3>
             </div>
             <p>
-              Built 6+ complete applications using React.js. Integrated backend
-              authentication using Node.js & MongoDB. Created responsive UI/UX
-              and designed wireframes using Figma.
+              Developed and deployed LLM-based applications including RAG pipelines and conversational AI systems. Built AI agents and designed scalable backend AI pipelines capable of handling concurrent requests.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Senior Full Stack Developer</h4>
-                <h5>Monocept (Max Life Insurance)</h5>
+                <h4>Data Analyst</h4>
+                <h5>Goal Bytes Private Limited</h5>
               </div>
-              <h3>2021</h3>
+              <h3>2025</h3>
             </div>
             <p>
-              Led two development teams on Mpro, a large-scale insurance
-              operations platform. Developed multiple modules using React.js &
-              migrated critical functionalities to Node.js microservices.
+              Analyzed large datasets to support AI-driven insights and enterprise reporting. Built data pipelines and dashboards. Collaborated with engineering teams to ensure data quality for AI models.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Full Stack Developer</h4>
-                <h5>Logic Loop</h5>
+                <h4>AI Engineer</h4>
+                <h5>NurifyAI</h5>
               </div>
               <h3>NOW</h3>
             </div>
             <p>
-              Building Solid, a proprietary low-code platform using Angular,
-              Next.js & NestJS. Delivering production-ready CMS-based projects
-              including e-commerce, CRM, and import-export automation systems.
+              Developed an AI-powered interactive teaching platform with real-time, voice-enabled AI tutors using GPT-4 Realtime API and Gemini. Built dynamic visual teaching tools and personalized learning pathways.
             </p>
           </div>
         </div>

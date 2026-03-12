@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
-import Marquee from "react-fast-marquee";
-
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
   const [loaded, setLoaded] = useState(false);
@@ -42,47 +40,78 @@ const Loading = ({ percent }: { percent: number }) => {
     target.style.setProperty("--mouse-y", `${y}px`);
   }
 
+  const getLoadingText = () => {
+    if (percent < 25) return "BOOTING AI KERNEL...";
+    if (percent < 55) return "LOADING LLM PIPELINES...";
+    if (percent < 85) return "RESOLVING EMBEDDINGS...";
+    if (percent < 100) return "OPTIMIZING NEURAL NETS...";
+    return "SYSTEM OPTIMAL";
+  };
+
   return (
     <>
-      <div className="loading-header">
-        <a href="/#" className="loader-title" data-cursor="disable">
-          RC
-        </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
-          <div className="loaderGame-container">
-            <div className="loaderGame-in">
-              {[...Array(27)].map((_, index) => (
-                <div className="loaderGame-line" key={index}></div>
-              ))}
-            </div>
-            <div className="loaderGame-ball"></div>
+      <div className={`loading-header ${clicked && "loader-out"}`}>
+        <div className="loader-title" data-cursor="disable">
+          <div className="ai-hexa-logo">
+            <div className="ai-hexa-inner"></div>
+          </div>
+          <div className="loader-name-info">
+            <span className="loader-name">ASIM SHARIF</span>
+            <span className="loader-role">AI ENGINEER</span>
+          </div>
+        </div>
+        <div className="loader-status-premium">
+          <div className="loader-spin-ring">
+            <div className="spinner-arc"></div>
+            <div className="spinner-arc inner"></div>
+          </div>
+          <div className="status-readout">
+            <span className="readout-label">SYSTEM STATUS</span>
+            <span className="readout-val">INITIALIZING NEURAL NET</span>
           </div>
         </div>
       </div>
       <div className="loading-screen">
-        <div className="loading-marquee">
-          <Marquee>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
-          </Marquee>
+        {/* Deep Premium AI Fluid & Network Background */}
+        <div className="ai-fluid-bg">
+          <div className="fluid-orb orb-1"></div>
+          <div className="fluid-orb orb-2"></div>
+          <div className="fluid-orb orb-3"></div>
+          <div className="network-dots-overlay"></div>
         </div>
+
         <div
-          className={`loading-wrap ${clicked && "loading-clicked"}`}
+          className={`loading-center-wrap ${clicked && "loading-clicked"}`}
           onMouseMove={(e) => handleMouseMove(e)}
         >
-          <div className="loading-hover"></div>
-          <div className={`loading-button ${loaded && "loading-complete"}`}>
-            <div className="loading-container">
-              <div className="loading-content">
-                <div className="loading-content-in">
-                  Loading <span>{percent}%</span>
+          {/* Main Central Loader HUD */}
+          <div className={`loading-hud ${loaded && "loading-complete"}`}>
+            <div className="hud-brackets">
+              <div className="hud-corner top-left"></div>
+              <div className="hud-corner top-right"></div>
+              <div className="hud-corner bottom-left"></div>
+              <div className="hud-corner bottom-right"></div>
+            </div>
+
+            <div className="hud-content">
+              <div className="hud-percent">
+                {percent}<span className="percent-mark">%</span>
+              </div>
+              <div className="hud-text-dynamic">{getLoadingText()}</div>
+              
+              <div className="hud-progress-track">
+                <div 
+                  className="hud-progress-fill" 
+                  style={{ width: `${percent}%` }}
+                >
+                  <div className="hud-progress-glow"></div>
                 </div>
               </div>
-              <div className="loading-box"></div>
             </div>
-            <div className="loading-content2">
-              <span>Welcome</span>
-            </div>
+          </div>
+
+          <div className={`welcome-gate ${loaded && "gate-visible"}`}>
+            <div className="gate-text">ACCESS GRANTED</div>
           </div>
         </div>
       </div>
